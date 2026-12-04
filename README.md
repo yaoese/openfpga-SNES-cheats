@@ -1,3 +1,54 @@
+# openfpga-SNES — Cheats mod / 金手指修改版
+
+> **This is NOT the original core.** It is a modified version of
+> [openfpga-SNES](https://github.com/agg23/openfpga-SNES) by **agg23 (Adam Gastineau)**, with MiSTer-style cheat code support added.
+> All credit for the core itself goes to the original author(s) and the MiSTer project.
+> I (yaoese) only added the cheat feature. Licensed under GPL-3.0, same as the original.
+>
+> **这不是原版核心。** 这是 **agg23 (Adam Gastineau)** 的 [openfpga-SNES](https://github.com/agg23/openfpga-SNES) 的修改版，只加了类似 MiSTer 的金手指功能。
+> 核心本身的功劳全部属于原作者和 MiSTer 项目，我（yaoese）只是做了金手指的修改。协议与原版相同（GPL-3.0）。
+
+## What was added / 新增内容
+
+- Cheat codes in MiSTer `.gg` format, matched to each game by CRC by an offline PC tool.
+  使用 MiSTer `.gg` 格式金手指，由离线 PC 工具按 CRC 自动匹配游戏。
+- Per-game menu on the Pocket with a master switch and up to 14 per-cheat on/off switches.
+  Pocket 上每个游戏一个菜单：一个总开关 + 最多 14 个逐条开关。
+- Codes live in a block-RAM table (`cheat_lookup.sv`, a replacement for Kitrinx's `CODES`
+  module that uses far less logic) and are fed by `cheat_manager.sv`.
+  金手指表放在块 RAM 里（`cheat_lookup.sv`，替代 Kitrinx 的 `CODES` 模块，省大量逻辑），由 `cheat_manager.sv` 管理。
+- The cheat file is a nonvolatile, read-only data slot (id 12, bridge address `0x50000000`)
+  loaded from `Saves/snes/common/<game>.gg`. Master switch register `0x300`
+  (bit0 on, bit1 use per-cheat switches), per-cheat switches `0x400`–`0x43C`.
+  金手指文件是只读的 nonvolatile 数据槽（id 12，地址 `0x50000000`），从 `Saves/snes/common/<游戏名>.gg` 自动加载。
+- The bundled `loader.bin` (chip32) is patched to also load the cheat slot. The PAL bitstream has no cheat support.
+  内置的 `loader.bin` 已打补丁以加载金手指槽；PAL 版位流没有金手指。
+
+The core is installed as a separate core (`agg23.SNESCheats`) and can live next to the original.
+新核心名为 `agg23.SNESCheats`，可以和原版核心同时安装。
+
+## Usage / 使用
+
+Download the release zip, copy `Cores/` to the SD card, then run `sync_cheats.bat` from the
+sync tool in [`tools/pocket-cheats`](tools/pocket-cheats) (the release zip includes it with the
+cheat database, so it works fully offline)
+with the SD card in your PC. Open the game on the Pocket and turn on **Cheats** in the menu.
+
+下载 Release 里的 zip，把 `Cores/` 拷到 SD 卡；SD 卡插电脑运行同步工具 `sync_cheats.bat`（在 `tools/pocket-cheats` 里，Release 里的版本自带金手指库，完全离线）；
+回到 Pocket 打开游戏，在菜单里打开 **Cheats** 总开关，再勾选想要的金手指。
+
+## Credits / 致谢
+
+- **agg23 (Adam Gastineau)** — original openFPGA core / 原版 openFPGA 核心
+- **MiSTer project and core authors** — the emulation core this is based on / 移植来源
+- **Kitrinx** — original MiSTer `CODES` cheat engine design / MiSTer 金手指模块原设计
+- **MiSTer-devel/Cheats_MiSTer** and **GameHacking.org** contributors — cheat database / 金手指库
+- yaoese — cheat mod only / 仅金手指修改
+
+---
+
+*Original README follows / 以下是原版 README：*
+
 # SNES for Analogue Pocket
 
 Ported from the original core developed by [srg320](https://github.com/srg320) ([Patreon](https://www.patreon.com/srg320)). Latest upstream available at https://github.com/MiSTer-devel/SNES_MiSTer.

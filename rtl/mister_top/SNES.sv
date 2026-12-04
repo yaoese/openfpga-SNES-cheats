@@ -18,6 +18,13 @@ module MAIN_SNES (
 
     input wire blend_enabled,
 
+    // Cheats
+    input wire        cheats_enabled,
+    input wire [15:0] cheat_group_en,
+    input wire        cheat_wr,
+    input wire [27:0] cheat_addr,
+    input wire [ 7:0] cheat_dout,
+
     // Inputs
     input wire p1_button_a,
     input wire p1_button_b,
@@ -183,8 +190,28 @@ module MAIN_SNES (
   wire [6:0] USER_IN = 0;
   wire [6:0] USER_OUT;
 
-  reg [128:0] gg_code = 0;
+  wire [128:0] gg_code;
+  wire gg_reset;
   wire gg_available;
+
+  cheat_manager #(
+      .MAX_CODES(64),
+      .RESET_WAIT(1100)  // CODES_RAM with INDEX_W = 10 clears 1024 entries
+  ) cheat_manager (
+      .clk(clk_sys_21_48),
+
+      .wr  (cheat_wr),
+      .addr(cheat_addr),
+      .din (cheat_dout),
+
+      .group_en(cheat_group_en),
+
+      .gg_reset(gg_reset),
+      .gg_code (gg_code),
+
+      .stored_count(),
+      .active_count()
+  );
 
   wire OSD_STATUS = 0;
 
@@ -406,9 +433,9 @@ module MAIN_SNES (
 
       .EXT_RTC(rtc),
 
-      .GG_EN(status[24]),
+      .GG_EN(~cheats_enabled),
       .GG_CODE(gg_code),
-      .GG_RESET((code_download && ioctl_wr && !ioctl_addr) || cart_download),
+      .GG_RESET(gg_reset),
       .GG_AVAILABLE(gg_available),
 
       .SPC_MODE(spc_mode),

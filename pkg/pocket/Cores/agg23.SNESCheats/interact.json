@@ -11,6 +11,17 @@
         "value": 1
       },
       {
+        "name": "Enable Cheats",
+        "id": 60,
+        "type": "check",
+        "enabled": true,
+        "address": "0x300",
+        "persist": true,
+        "writeonly": true,
+        "defaultval": 0,
+        "value": 1
+      },
+      {
         "name": "CPU Turbo",
         "id": 15,
         "type": "check",

@@ -176,10 +176,12 @@ architecture rtl of SNES is
 	signal SS_DSP_DO  : std_logic_vector(7 downto 0);
 	signal SS_SMP_DO  : std_logic_vector(7 downto 0);
 
-	component CODES is
+	component CODES_RAM is
 		generic(
 			ADDR_WIDTH  : in integer := 16;
-			DATA_WIDTH  : in integer := 8
+			DATA_WIDTH  : in integer := 8;
+			INDEX_W     : in integer := 11;
+			REG_OUT     : in integer := 0
 		);
 		port(
 			clk         : in  std_logic;
@@ -197,10 +199,12 @@ architecture rtl of SNES is
 begin
 
 	-- Game Genie
-	GAMEGENIE : component CODES
+	GAMEGENIE : component CODES_RAM
 	generic map(
 		ADDR_WIDTH => 24,
-		DATA_WIDTH => 8
+		DATA_WIDTH => 8,
+		INDEX_W => 10,
+		REG_OUT => 0  -- shipped build; 1 registers the match (one extra clock), tested in sim, not needed
 	)
 	port map(
 		clk => MCLK,

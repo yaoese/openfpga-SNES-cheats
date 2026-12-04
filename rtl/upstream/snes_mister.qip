@@ -20,6 +20,8 @@ set_global_assignment -name VHDL_FILE          [file join $::quartus(qip_path) "
 set_global_assignment -name VHDL_FILE          [file join $::quartus(qip_path) "SWRAM.vhd"]
 set_global_assignment -name VHDL_FILE          [file join $::quartus(qip_path) "bram.vhd"]
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "cheatcodes.sv"]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "../cheat_manager.sv"]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "../cheat_lookup.sv"]
 set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) "hps_ext.v"]
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "ioport.sv"]
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "lightgun.sv"]

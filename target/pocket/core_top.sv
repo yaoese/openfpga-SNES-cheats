@@ -382,7 +382,15 @@ module core_top (
         32'h204: begin
           blend_enabled <= bridge_wr_data[0];
         end
+        32'h300: begin
+          cheat_mode <= bridge_wr_data[1:0];
+        end
       endcase
+
+      // 0x400-0x43C: one switch per cheat (per-game menu)
+      if (bridge_addr[31:6] == 26'h10) begin
+        cheat_switches[bridge_addr[5:2]] <= bridge_wr_data[0];
+      end
     end
   end
 
@@ -693,6 +701,44 @@ module core_top (
   reg use_square_pixels = 0;
   reg blend_enabled = 0;
 
+  // Cheats
+  // cheat_mode[0]: cheats on. cheat_mode[1]: use the per-cheat switches (per-game menu),
+  // otherwise every code in the loaded file is active.
+  reg [1:0] cheat_mode = 0;
+  reg [15:0] cheat_switches = 0;
+  wire [15:0] cheat_group_en = cheat_mode[1] ? cheat_switches : 16'hFFFF;
+  wire cheats_enabled_s;
+  wire [15:0] cheat_group_en_s;
+
+  synch_3 #(
+      .WIDTH(17)
+  ) cheat_s (
+      {cheat_mode[0], cheat_group_en},
+      {cheats_enabled_s, cheat_group_en_s},
+      clk_sys_21_48
+  );
+
+  // Cheat file loader, matched by address (0x5xxxxxxx)
+  wire cheat_wr;
+  wire [27:0] cheat_addr;
+  wire [7:0] cheat_dout;
+
+  data_loader #(
+      .ADDRESS_MASK_UPPER_4(4'h5)
+  ) cheat_loader (
+      .clk_74a(clk_74a),
+      .clk_memory(clk_sys_21_48),
+
+      .bridge_wr(bridge_wr),
+      .bridge_endian_little(bridge_endian_little),
+      .bridge_addr(bridge_addr),
+      .bridge_wr_data(bridge_wr_data),
+
+      .write_en  (cheat_wr),
+      .write_addr(cheat_addr),
+      .write_data(cheat_dout)
+  );
+
   // Settings sync
   wire reset_button_s;
 
@@ -784,6 +830,12 @@ module core_top (
       .mouse_enabled(mouse_enabled_s),
 
       .blend_enabled(blend_enabled_s),
+
+      .cheats_enabled(cheats_enabled_s),
+      .cheat_group_en(cheat_group_en_s),
+      .cheat_wr(cheat_wr),
+      .cheat_addr(cheat_addr),
+      .cheat_dout(cheat_dout),
 
       // Input
       .p1_button_a(cont1_key_s[4]),
