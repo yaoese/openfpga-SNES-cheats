@@ -3,10 +3,10 @@
 > **This is NOT the original core.** It is a modified version of
 > [openfpga-SNES](https://github.com/agg23/openfpga-SNES) by **agg23 (Adam Gastineau)**, with MiSTer-style cheat code support added.
 > All credit for the core itself goes to the original author(s) and the MiSTer project.
-> I (yaoese) only added the cheat feature. Licensed under GPL-3.0, same as the original.
+> I (yaoese) only added the cheat feature. License: GPL-3.0 (same as the original).
 >
 > **这不是原版核心。** 这是 **agg23 (Adam Gastineau)** 的 [openfpga-SNES](https://github.com/agg23/openfpga-SNES) 的修改版，只加了类似 MiSTer 的金手指功能。
-> 核心本身的功劳全部属于原作者和 MiSTer 项目，我（yaoese）只是做了金手指的修改。协议与原版相同（GPL-3.0）。
+> 核心本身的功劳全部属于原作者和 MiSTer 项目，我（yaoese）只是做了金手指的修改。协议：GPL-3.0（与原版相同）。
 
 ## What was added / 新增内容
 
